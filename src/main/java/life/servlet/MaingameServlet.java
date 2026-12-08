@@ -11,31 +11,26 @@ import javax.servlet.http.HttpServletResponse;
 
 import life.beans.Player;
 import life.dao.DataSelect;
+import life.dao.DataTile;
+import life.dao.Tile;
 
-/**
- * Servlet implementation class MaingameServlet
- */
 @WebServlet("/maingame")
 public class MaingameServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-       
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public MaingameServlet() {
-        super();
-        // TODO Auto-generated constructor stub
-    }
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-    	
-    	List<Player> players = DataSelect.selectALL(getServletContext());
-    	
-		request.setAttribute("players", players);
+            throws ServletException, IOException {
+
+        // プレイヤー情報を取得
+        List<Player> players = DataSelect.selectALL(getServletContext());
+
+        // マス目情報を取得
+        List<Tile> tiles = DataTile.getTiles();
+
+        // JSPに渡す
+        request.setAttribute("players", players);
+        request.setAttribute("tiles", tiles);
+
         request.getRequestDispatcher("/jsp/maingame.jsp").forward(request, response);
-	}
+    }
 }

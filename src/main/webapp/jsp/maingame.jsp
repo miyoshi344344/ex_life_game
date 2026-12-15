@@ -252,31 +252,40 @@
         // 出目に合わせてルーレットを回す
         function spin(tile) {
 
-            var targetMod =
-                ((-(tile - 0.5) * SEG) % 360 + 360) % 360;
+    var targetMod =
+        ((-(tile - 0.5) * SEG) % 360 + 360) % 360;
 
-            var delta =
-                ((targetMod - (rot % 360)) + 360) % 360;
+    var delta =
+        ((targetMod - (rot % 360)) + 360) % 360;
 
-            rot = rot + 360 * 5 + delta;
+    rot = rot + 360 * 5 + delta;
 
-            wheel.style.transform = "rotate(" + rot + "deg)";
+    // 回転アニメーションの開始前にイベント登録
+    wheel.addEventListener("transitionend", function done(event) {
 
-            wheel.addEventListener("transitionend", function done() {
-
-                wheel.removeEventListener("transitionend", done);
-
-                resultEl.textContent = tile;
-
-                setTimeout(function(){
-
-                    window.location.href = 
-                        "<%= request.getContextPath() %>/maingame";
-                    }, 1000)
-
-            });
-
+        // 円盤の回転が終了した場合だけ実行
+        if (event.target !== wheel ||
+            event.propertyName !== "transform") {
+            return;
         }
+
+        wheel.removeEventListener("transitionend", done);
+
+        resultEl.textContent = tile;
+
+        // 回転終了から1秒後にリロード
+        setTimeout(function() {
+
+            window.location.href =
+                "<%= request.getContextPath() %>/maingame";
+
+        }, 1000);
+
+    });
+
+    // 円盤を回転
+    wheel.style.transform = "rotate(" + rot + "deg)";
+}
 
     </script>
 

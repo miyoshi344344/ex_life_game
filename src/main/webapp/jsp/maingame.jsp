@@ -268,8 +268,11 @@
 
                 resultEl.textContent = tile;
 
-                // メインゲーム画面に残る
-                spinBtn.disabled = false;
+                setTimeout(function(){
+
+                    window.location.href = 
+                        "<%= request.getContextPath() %>/maingame";
+                    }, 1000)
 
             });
 

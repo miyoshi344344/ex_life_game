@@ -158,12 +158,12 @@ function spin(tile) {
 	wheel.addEventListener("transitionend", function done() {
 		wheel.removeEventListener("transitionend", done);
 		resultEl.textContent = tile;
-	    // 1秒後にメインゲーム画面へ戻る
-	    setTimeout(function () {
 
-	        window.location.href = "<%= request.getContextPath() %>/maingame";
+		//1秒後に画面をリログする
+		setTimrout(function(){
+			location.reload();
+			},1000);
 
-	    }, 1000);
 	});
 }
 </script>
